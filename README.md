@@ -49,6 +49,7 @@ One row per tool, one column per thing people actually check before committing. 
 | **[mcp-image](#4-mcp-image)** | Local stdio MCP server, added with one `claude mcp add` command | No | Yes | Nano Banana via Gemini, OpenAI GPT Image, and BytePlus Seedream | n/a | [shinpr/mcp-image](https://github.com/shinpr/mcp-image), 212 ★, v0.20.1 |
 | **[EverArt MCP](#5-everart-mcp)** | Local stdio MCP server run with npx, authenticated with EVERART_API_KEY | No | n/a | FLUX1.1, FLUX1.1-ultra, SD3.5, Recraft-Real and Recraft-Vector at 1024x1024 | n/a | [modelcontextprotocol/servers-archived](https://github.com/modelcontextprotocol/servers-archived), 305 ★, pushed 2025-05-28 |
 | **[ComfyUI MCP](#6-comfyui-mcp)** | Local MCP server talking to your own ComfyUI over its HTTP/websocket API | No | Yes | Whatever your own ComfyUI install has: checkpoints, LoRAs, custom nodes | n/a | [joenorton/comfyui-mcp-server](https://github.com/joenorton/comfyui-mcp-server), 414 ★, v1.1.1 |
+| **[Seedream MCP](#7-seedream-mcp)** | Hosted Streamable HTTP with OAuth, or local stdio | Yes | [check](https://docs.acedata.cloud/en/pricing/overview) | Seedream 5.5, 5.0 Flash and 5.0 Pro | [pricing](https://docs.acedata.cloud/en/pricing/overview) | [AceDataCloud/SeedreamMCP](https://github.com/AceDataCloud/SeedreamMCP), 4 ★, v2026.12.15.0 |
 <!-- DATA-TABLE:END -->
 
 ## Capability scores
@@ -59,6 +60,7 @@ The score counts the documented capabilities a tool has, out of the checks liste
 | Tool | Hosted endpoint | Multi-step pipelines | Permanent URLs | Spend ceiling | OAuth auth | Score |
 |------|---|---|---|---|---|-------|
 | **[Wireflow](#1-wireflow)** | ✅ | ✅ | ✅ | ✅ | ✅ | **5/5** |
+| **[Seedream MCP](#7-seedream-mcp)** | ✅ | ❌ | n/a | n/a | ✅ | **2/5** |
 | **[ComfyUI MCP](#6-comfyui-mcp)** | ❌ | ✅ | ❌ | ❌ | ❌ | **1/5** |
 | **[fal.ai MCP servers](#2-falai-mcp-servers)** | n/a | n/a | n/a | n/a | n/a | **0/5** |
 | **[Replicate MCP](#3-replicate-mcp)** | ❌ | ❌ | ❌ | ❌ | ❌ | **0/5** |
@@ -191,6 +193,20 @@ Install steps copied verbatim from the `joenorton/comfyui-mcp-server` README:
 git clone https://github.com/joenorton/comfyui-mcp-server.git
 cd comfyui-mcp-server
 pip install -r requirements.txt
+```
+
+### 7. Seedream MCP
+
+*hosted image editing and layer decomposition with optional local stdio*
+
+- **What it is:** [Seedream MCP](https://github.com/AceDataCloud/SeedreamMCP) exposes image generation, reference-image editing, and a Seedream 5.5 operation that splits an image into positioned layers and recognizes styled text.
+- **Limits:** Processing uses a metered Ace Data Cloud account. The connector exposes individual operations rather than a pipeline builder. Store required outputs separately.
+- **Links:** [Tool reference](https://github.com/AceDataCloud/SeedreamMCP#tool-reference) · [Billing](https://docs.acedata.cloud/en/pricing/overview)
+
+Add the hosted server in Claude Code and complete OAuth using the documented connector flow:
+
+```bash
+claude mcp add --transport http --scope user seedream https://seedream.mcp.acedata.cloud/mcp
 ```
 
 ## Which one should you pick

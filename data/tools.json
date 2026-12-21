@@ -241,6 +241,41 @@
         "latestReleaseDate": "2026-02-17",
         "checkedAt": "2026-12-15"
       }
+    },
+    {
+      "n": 7,
+      "name": "Seedream MCP",
+      "tagline": "hosted image editing and layer decomposition with optional local stdio",
+      "homepage": "https://github.com/AceDataCloud/SeedreamMCP",
+      "docs": "https://github.com/AceDataCloud/SeedreamMCP#tool-reference",
+      "pricing": "https://docs.acedata.cloud/en/pricing/overview",
+      "claudeConnection": "Hosted Streamable HTTP with OAuth, or local stdio",
+      "restApi": true,
+      "modelSupport": "Seedream 5.5, 5.0 Flash and 5.0 Pro",
+      "freeTier": "unverified",
+      "repo": "AceDataCloud/SeedreamMCP",
+      "note": "The MIT server calls a metered hosted API. For a flat image, Seedream 5.5 can return positioned layers and styled text. Keep needed outputs in your own storage.",
+      "quickstart": [
+        {
+          "label": "Add the hosted server in Claude Code and complete OAuth using the documented connector flow:",
+          "lang": "bash",
+          "code": "claude mcp add --transport http --scope user seedream https://seedream.mcp.acedata.cloud/mcp"
+        }
+      ],
+      "capabilities": {
+        "hostedEndpoint": true,
+        "multiStepPipelines": false,
+        "permanentUrls": null,
+        "spendCeiling": null,
+        "oauthAuth": true
+      },
+      "live": {
+        "stars": 4,
+        "lastPush": "2026-12-15T04:19:56Z",
+        "latestRelease": "v2026.12.15.0",
+        "latestReleaseDate": "2026-12-15",
+        "checkedAt": "2026-12-21"
+      }
     }
   ]
 }
