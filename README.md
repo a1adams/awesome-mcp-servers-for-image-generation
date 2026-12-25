@@ -10,6 +10,7 @@ A maintained dataset of **best mcp server for image generation** options: what e
 4. **mcp-image** · open source local server, bring your own provider keys
 5. **EverArt MCP** · the archived reference implementation from the MCP project
 6. **ComfyUI MCP** · exposes your own self-hosted ComfyUI graph to an agent
+7. **[MartLLM MCP](https://martllm.com/docs/mcp)** · hosted, OAuth, and it quotes a price before each call rather than after
 
 The tables below are generated from [`data/tools.json`](data/tools.json). Star counts and release tags are fetched live from the GitHub API by [`scripts/update.js`](scripts/update.js), which a weekly GitHub Action runs and commits only when something changed.
 
@@ -49,6 +50,7 @@ One row per tool, one column per thing people actually check before committing. 
 | **[mcp-image](#4-mcp-image)** | Local stdio MCP server, added with one `claude mcp add` command | No | Yes | Nano Banana via Gemini, OpenAI GPT Image, and BytePlus Seedream | n/a | [shinpr/mcp-image](https://github.com/shinpr/mcp-image), 215 ★, v0.20.1 |
 | **[EverArt MCP](#5-everart-mcp)** | Local stdio MCP server run with npx, authenticated with EVERART_API_KEY | No | n/a | FLUX1.1, FLUX1.1-ultra, SD3.5, Recraft-Real and Recraft-Vector at 1024x1024 | n/a | [modelcontextprotocol/servers-archived](https://github.com/modelcontextprotocol/servers-archived), 305 ★, pushed 2025-05-28 |
 | **[ComfyUI MCP](#6-comfyui-mcp)** | Local MCP server talking to your own ComfyUI over its HTTP/websocket API | No | Yes | Whatever your own ComfyUI install has: checkpoints, LoRAs, custom nodes | n/a | [joenorton/comfyui-mcp-server](https://github.com/joenorton/comfyui-mcp-server), 415 ★, v1.1.2 |
+| **[MartLLM MCP](#7-martllm-mcp)** | First-party hosted MCP (Streamable HTTP, OAuth via /mcp/connect) | Yes | No | Image, video, music and speech generation on one keyed account, plus chat models | [pricing](https://martllm.com/llm-api-pricing) | n/a |
 <!-- DATA-TABLE:END -->
 
 ## Capability scores
@@ -59,6 +61,7 @@ The score counts the documented capabilities a tool has, out of the checks liste
 | Tool | Hosted endpoint | Multi-step pipelines | Permanent URLs | Spend ceiling | OAuth auth | Score |
 |------|---|---|---|---|---|-------|
 | **[Wireflow](#1-wireflow)** | ✅ | ✅ | ✅ | ✅ | ✅ | **5/5** |
+| **[MartLLM MCP](#7-martllm-mcp)** | ✅ | ❌ | ❌ | ✅ | ✅ | **3/5** |
 | **[ComfyUI MCP](#6-comfyui-mcp)** | ❌ | ✅ | ❌ | ❌ | ❌ | **1/5** |
 | **[fal.ai MCP servers](#2-falai-mcp-servers)** | n/a | n/a | n/a | n/a | n/a | **0/5** |
 | **[Replicate MCP](#3-replicate-mcp)** | ❌ | ❌ | ❌ | ❌ | ❌ | **0/5** |
