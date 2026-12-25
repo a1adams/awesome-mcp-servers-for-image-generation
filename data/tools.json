@@ -241,6 +241,46 @@
         "latestReleaseDate": "2026-12-17",
         "checkedAt": "2026-12-21"
       }
+    },
+    {
+      "n": 7,
+      "name": "MartLLM MCP",
+      "tagline": "hosted media-generation MCP server with a price quote before each call",
+      "homepage": "https://martllm.com",
+      "docs": "https://martllm.com/docs/mcp",
+      "pricing": "https://martllm.com/llm-api-pricing",
+      "claudeConnection": "First-party hosted MCP (Streamable HTTP, OAuth via /mcp/connect)",
+      "restApi": true,
+      "modelSupport": "Image, video, music and speech generation on one keyed account, plus chat models",
+      "freeTier": "no",
+      "repo": null,
+      "note": "Vendor-maintained (I work on it). Prepaid with no free credit, $5 minimum top-up, so nothing generates without paying first. The keyless /mcp/public tools only read: list_models, get_model and quote cost nothing. `quote` returns cost_usd and max_cost_usd, and a spending call takes max_cost so it cannot bill above that. Output URL permanence is not documented, so the capability is left false rather than guessed.",
+      "quickstart": [
+        {
+          "label": "Add the hosted server, then sign in through OAuth when your client asks:",
+          "lang": "bash",
+          "code": "claude mcp add --transport http martllm https://api.martllm.com/mcp/connect"
+        },
+        {
+          "label": "Or price an image before spending anything. /mcp/public needs no key and makes no media:",
+          "lang": "bash",
+          "code": "curl -s https://api.martllm.com/mcp/public -H 'content-type: application/json' \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"quote\",\"arguments\":{\"model\":\"pruna-ai/p-image-text-to-image\",\"prompt\":\"a lighthouse at dusk\"}}}'"
+        }
+      ],
+      "capabilities": {
+        "hostedEndpoint": true,
+        "multiStepPipelines": false,
+        "permanentUrls": false,
+        "spendCeiling": true,
+        "oauthAuth": true
+      },
+      "live": {
+        "stars": null,
+        "lastPush": null,
+        "latestRelease": null,
+        "latestReleaseDate": null,
+        "checkedAt": null
+      }
     }
   ]
 }
